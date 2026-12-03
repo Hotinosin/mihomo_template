@@ -229,6 +229,25 @@ sniffer: # 嗅探，获取SNI中的域名，使mihomo能够反解未经自己DNS
 # MiSub 在生成订阅时填充 proxies，节点来源由订阅组选择。
 proxies: []
 
+# MiSub 订阅开启 providers=true 时，沿用旧模板的代理提供者设置。
+proxy-providers-general: &proxy-providers-general # 代理提供者通用配置
+  type: http # 类型，可选http/file/inline
+  interval: 259200 # 更新间隔，单位秒
+  proxy: DIRECT # http类型更新时使用的代理组，不建议设置代理，如果你的机场需要代理才能订阅，那先有鸡还是先有蛋？
+  size-limit: 0 # 文件大小限制，0为不限制
+  exclude-filter: "(?i)客户端|官网|每月刷新订阅|机场|到期|https://|剩余流量"
+  override: # 同名覆盖
+    skip-cert-verify: false # 跳过证书验证
+    client-fingerprint: chrome
+    #tfo: false # 启用TCP Fast Open，一般都不支持
+    #mptcp: false # 启用TCP Multi Path，一般都不支持
+    #udp: true # 启用UDP
+    #udp-over-tcp: false # 启用UDP over TCP
+    #skip-cert-verify: false # 跳过证书验证
+    #down: "50 Mbps" # 下行限速
+    #up: "10 Mbps" # 上行限速
+    #ip-version: dual # 可选dual/ipv4/ipv6/ipv4-prefer/ipv6-prefer，即优先v4或v6，仅v4或v6
+
 ## 代理组设置---------------------------------------------------------------------------------------------------
 all-subscription-proxies: &all-subscription-proxies
   include-all-proxies: true
