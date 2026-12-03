@@ -227,7 +227,6 @@ sniffer: # 嗅探，获取SNI中的域名，使mihomo能够反解未经自己DNS
 
 ## MiSub 节点注入
 # MiSub 默认将订阅组所选的各个来源输出为独立的 HTTP provider。
-x-misub-http-providers: true
 proxies: []
 
 # 沿用旧模板的代理提供者设置。
