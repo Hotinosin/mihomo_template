@@ -226,10 +226,11 @@ sniffer: # 嗅探，获取SNI中的域名，使mihomo能够反解未经自己DNS
 
 
 ## MiSub 节点注入
-# MiSub 在生成订阅时填充 proxies，节点来源由订阅组选择。
+# MiSub 默认将订阅组所选的各个来源输出为独立的 HTTP provider。
+x-misub-http-providers: true
 proxies: []
 
-# MiSub 订阅开启 providers=true 时，沿用旧模板的代理提供者设置。
+# 沿用旧模板的代理提供者设置。
 proxy-providers-general: &proxy-providers-general # 代理提供者通用配置
   type: http # 类型，可选http/file/inline
   interval: 259200 # 更新间隔，单位秒
