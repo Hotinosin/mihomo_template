@@ -496,7 +496,9 @@ rules:
   - GEOSITE,synology,DIRECT # 群晖服务，包括QC
   - GEOSITE,category-game-platforms-download,DIRECT # 各类游戏平台下载域名，包括steam下载
   - GEOSITE,category-cas,DIRECT # 证书颁发机构，直连以防止证书错误
-  - GEOSITE,tailscale,DIRECT
+  - GEOSITE,tailscale,DIRECT # Tailscale 控制面与域名直连
+  - AND,((NETWORK,UDP),(DST-PORT,3478)),DIRECT # Tailscale STUN 裸 IP 探测直连（防止走代理导致公网 IP/IPv6 漂移与打洞失败）
+  - AND,((NETWORK,UDP),(DST-PORT,41641)),DIRECT # Tailscale WireGuard 默认直连端口
   - GEOSITE,alibaba,DIRECT
   - GEOSITE,tencent,DIRECT
   - GEOSITE,tencent-games,DIRECT
